@@ -1,0 +1,125 @@
+<div class="space-y-6">
+  <app-crud-toolbar
+    title="Clientes"
+    subtitle="Fichas y preferencias de quienes confían en Aura."
+    newLabel="Nuevo cliente"
+    searchPlaceholder="Buscar por nombre, documento o correo..."
+    [searchValue]="search()"
+    [resultCount]="filtered().length"
+    (searchChange)="search.set($event)"
+    (create)="openNew()"
+  />
+
+  <section class="surface-card overflow-hidden">
+    @if (loading()) {
+      <app-loader message="Cargando clientes..." />
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Documento</th>
+              <th>Contacto</th>
+              <th>Nacimiento</th>
+              <th>Preferencias</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtered(); track item.id) {
+              <tr class="transition-colors hover:bg-canvas/60">
+                <td class="font-semibold text-ink">{{ item.nombres }}</td>
+                <td class="whitespace-nowrap text-muted">{{ item.documento || '—' }}</td>
+                <td class="text-muted">{{ item.email || item.telefono || '—' }}</td>
+                <td class="whitespace-nowrap text-muted">{{ item.fechaNacimiento || '—' }}</td>
+                <td class="max-w-xs truncate text-muted">{{ item.preferencias || item.alergiasNotas || '—' }}</td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" class="btn-icon" aria-label="Editar cliente" (click)="openEdit(item)">
+                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                    </button>
+                    <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar cliente" (click)="confirmTarget.set(item)">
+                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-5 py-12 text-center text-sm text-muted">No se encontraron clientes.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="editing() ? 'Editar cliente' : 'Nuevo cliente'"
+  [subtitle]="editing() ? 'Actualiza la ficha del cliente.' : 'Registra una nueva ficha de cliente.'"
+  [busy]="saving()"
+  (close)="closeModal()"
+  (save)="save()"
+>
+  <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
+    <div>
+      <label class="label-field" for="cliente-nombres">Nombres *</label>
+      <input id="cliente-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos" />
+      @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
+        <p class="form-error">Los nombres son obligatorios.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cliente-documento">Documento *</label>
+      <input id="cliente-documento" formControlName="documento" class="input-field" placeholder="DNI o documento" />
+      @if (form.controls.documento.invalid && form.controls.documento.touched) {
+        <p class="form-error">El documento es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cliente-telefono">Teléfono</label>
+      <input id="cliente-telefono" formControlName="telefono" class="input-field" placeholder="999000111" />
+    </div>
+
+    <div>
+      <label class="label-field" for="cliente-email">Correo electrónico</label>
+      <input id="cliente-email" type="email" formControlName="email" class="input-field" placeholder="nombre@correo.com" />
+      @if (form.controls.email.invalid && form.controls.email.touched) {
+        <p class="form-error">Ingresa un correo válido.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cliente-nacimiento">Fecha de nacimiento</label>
+      <input id="cliente-nacimiento" type="date" formControlName="fechaNacimiento" class="input-field" />
+    </div>
+
+    <div>
+      <label class="label-field" for="cliente-alergias">Alergias / notas</label>
+      <input id="cliente-alergias" formControlName="alergiasNotas" class="input-field" placeholder="Ej. Fragancias cítricas" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="label-field" for="cliente-preferencias">Preferencias de atención</label>
+      <textarea id="cliente-preferencias" formControlName="preferencias" rows="3" class="input-field resize-none" placeholder="Ej. Música suave, presión firme"></textarea>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [open]="confirmTarget() !== null"
+  title="Eliminar cliente"
+  [subtitle]="'¿Deseas eliminar a “' + confirmTarget()?.nombres + '”?'"
+  saveLabel="Eliminar"
+  [danger]="true"
+  (close)="confirmTarget.set(null)"
+  (save)="confirmDelete()"
+>
+  <p class="text-sm leading-6 text-muted">Esta acción no se puede deshacer. Se eliminará la ficha y sus preferencias registradas.</p>
+</app-modal>

@@ -1,0 +1,91 @@
+<div class="flex min-h-dvh items-center justify-center bg-canvas p-4 sm:p-8">
+  <section class="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-line bg-surface shadow-sm lg:grid-cols-2">
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-forest p-10 text-white lg:flex">
+      <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10"></div>
+      <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/5"></div>
+
+      <div class="relative flex items-center gap-3">
+        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+          <lucide-icon [img]="LogoIcon" [size]="22"></lucide-icon>
+        </span>
+        <div>
+          <p class="font-display text-xl leading-tight">Aura</p>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-white/60">Wellness & Grooming</p>
+        </div>
+      </div>
+
+      <div class="relative my-12">
+        <h1 class="text-4xl font-semibold leading-tight text-white">Estética, spa y cuidado personal en un solo lugar.</h1>
+        <p class="mt-4 max-w-md text-sm leading-7 text-white/70">
+          Gestiona citas, servicios y especialistas con una experiencia pensada para todos.
+        </p>
+      </div>
+
+      <div class="relative flex flex-wrap gap-2">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
+          <lucide-icon [img]="LeafIcon" [size]="14"></lucide-icon>
+          Bienestar
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
+          <lucide-icon [img]="ScissorsIcon" [size]="14"></lucide-icon>
+          Grooming
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
+          <lucide-icon [img]="ShieldIcon" [size]="14"></lucide-icon>
+          Gestión segura
+        </span>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-center p-8 sm:p-12">
+      <div class="mb-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-bronze">Acceso al sistema</p>
+        <h2 class="mt-2 text-3xl font-semibold">Inicia sesión</h2>
+        <p class="mt-2 text-sm text-muted">Ingresa tus credenciales para continuar.</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-5" novalidate>
+        <div>
+          <label class="label-field" for="email">Correo electrónico</label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+              <lucide-icon [img]="MailIcon" [size]="18"></lucide-icon>
+            </span>
+            <input id="email" type="email" formControlName="email" class="input-field pl-11" placeholder="nombre@correo.com" autocomplete="email" />
+          </div>
+          @if (form.controls.email.invalid && form.controls.email.touched) {
+            <p class="form-error">Ingresa un correo válido.</p>
+          }
+        </div>
+
+        <div>
+          <label class="label-field" for="password">Contraseña</label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+              <lucide-icon [img]="LockIcon" [size]="18"></lucide-icon>
+            </span>
+            <input id="password" type="password" formControlName="password" class="input-field pl-11" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          @if (form.controls.password.invalid && form.controls.password.touched) {
+            <p class="form-error">La contraseña debe tener al menos 4 caracteres.</p>
+          }
+        </div>
+
+        <button type="submit" class="btn-primary w-full py-3" [disabled]="loading()">
+          @if (loading()) {
+            <lucide-icon [img]="SpinnerIcon" [size]="18" class="animate-spin-slow"></lucide-icon>
+            Verificando...
+          } @else {
+            Ingresar al panel
+            <lucide-icon [img]="ArrowIcon" [size]="18"></lucide-icon>
+          }
+        </button>
+      </form>
+
+      <div class="mt-8 rounded-xl border border-line bg-sage p-4 text-xs leading-6 text-muted">
+        <p class="font-semibold text-forest">Credenciales de demostración</p>
+        <p>admin@spa.com / admin123</p>
+      </div>
+    </div>
+  </section>
+</div>

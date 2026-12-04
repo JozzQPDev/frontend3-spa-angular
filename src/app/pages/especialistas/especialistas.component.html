@@ -1,0 +1,127 @@
+<div class="space-y-6">
+  <app-crud-toolbar
+    title="Especialistas"
+    subtitle="El equipo que brinda la experiencia Aura."
+    newLabel="Nuevo especialista"
+    searchPlaceholder="Buscar especialista o correo..."
+    [searchValue]="search()"
+    [resultCount]="filtered().length"
+    (searchChange)="search.set($event)"
+    (create)="openNew()"
+  />
+
+  <section class="surface-card overflow-hidden">
+    @if (loading()) {
+      <app-loader message="Cargando especialistas..." />
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Especialista</th>
+              <th>Especialidad</th>
+              <th>Turno</th>
+              <th>Correo de perfil</th>
+              <th>Comisión</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtered(); track item.id) {
+              <tr class="transition-colors hover:bg-canvas/60">
+                <td>
+                  <p class="font-semibold text-ink">{{ item.nombres }}</p>
+                  <p class="mt-0.5 text-xs text-muted">{{ item.telefono || 'Sin teléfono' }}</p>
+                </td>
+                <td class="text-muted">{{ item.especialidad || '—' }}</td>
+                <td><span class="status-badge">{{ item.turno || '—' }}</span></td>
+                <td class="text-muted">{{ item.profileEmail || '—' }}</td>
+                <td class="whitespace-nowrap text-muted">
+                  {{ item.comisionPct !== null && item.comisionPct !== undefined ? item.comisionPct + '%' : '—' }}
+                </td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" class="btn-icon" aria-label="Editar especialista" (click)="openEdit(item)">
+                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                    </button>
+                    <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar especialista" (click)="confirmTarget.set(item)">
+                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-5 py-12 text-center text-sm text-muted">No se encontraron especialistas.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="editing() ? 'Editar especialista' : 'Nuevo especialista'"
+  [subtitle]="editing() ? 'Actualiza los datos del integrante.' : 'Registra un integrante del equipo.'"
+  [busy]="saving()"
+  (close)="closeModal()"
+  (save)="save()"
+>
+  <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
+    <div class="sm:col-span-2">
+      <label class="label-field" for="especialista-nombres">Nombres *</label>
+      <input id="especialista-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos" />
+      @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
+        <p class="form-error">Los nombres son obligatorios.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="especialista-especialidad">Especialidad</label>
+      <input id="especialista-especialidad" formControlName="especialidad" class="input-field" placeholder="Ej. Cosmiatra facial" />
+    </div>
+
+    <div>
+      <label class="label-field" for="especialista-telefono">Teléfono</label>
+      <input id="especialista-telefono" formControlName="telefono" class="input-field" placeholder="999000111" />
+    </div>
+
+    <div>
+      <label class="label-field" for="especialista-turno">Turno</label>
+      <select id="especialista-turno" formControlName="turno" class="input-field">
+        <option value="">Selecciona un turno</option>
+        @for (turno of turnos; track turno) {
+          <option [value]="turno">{{ turno }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="label-field" for="especialista-comision">Comisión (%)</label>
+      <input id="especialista-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="label-field" for="especialista-email">Correo de perfil *</label>
+      <input id="especialista-email" type="email" formControlName="profileEmail" class="input-field" placeholder="nombre@spa.com" />
+      @if (form.controls.profileEmail.invalid && form.controls.profileEmail.touched) {
+        <p class="form-error">Ingresa un correo válido.</p>
+      }
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [open]="confirmTarget() !== null"
+  title="Eliminar especialista"
+  [subtitle]="'¿Deseas eliminar a “' + confirmTarget()?.nombres + '”?'"
+  saveLabel="Eliminar"
+  [danger]="true"
+  (close)="confirmTarget.set(null)"
+  (save)="confirmDelete()"
+>
+  <p class="text-sm leading-6 text-muted">Esta acción no se puede deshacer. Revisa que no tenga citas asignadas.</p>
+</app-modal>

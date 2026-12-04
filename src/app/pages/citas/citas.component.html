@@ -1,0 +1,176 @@
+<div class="space-y-6">
+  <app-crud-toolbar
+    title="Citas"
+    subtitle="Agenda de atención del día a día."
+    newLabel="Nueva cita"
+    searchPlaceholder="Buscar por cliente, servicio o estado..."
+    [searchValue]="search()"
+    [resultCount]="filtered().length"
+    (searchChange)="search.set($event)"
+    (create)="openNew()"
+  />
+
+  <div class="flex flex-wrap items-center gap-3">
+    <label class="text-xs font-semibold uppercase tracking-wide text-muted" for="filtro-especialista">Filtrar por especialista</label>
+    <select id="filtro-especialista" class="input-field max-w-xs" [value]="especialistaFiltro() ?? ''" (change)="onFilterChange($event)">
+      <option value="">Todos los especialistas</option>
+      @for (especialista of especialistas(); track especialista.id) {
+        <option [value]="especialista.id">{{ especialista.nombres }}</option>
+      }
+    </select>
+  </div>
+
+  <section class="surface-card overflow-hidden">
+    @if (loading()) {
+      <app-loader message="Cargando citas..." />
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Servicio</th>
+              <th>Especialista</th>
+              <th>Fecha</th>
+              <th>Horario</th>
+              <th>Estado</th>
+              <th>Total</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtered(); track item.id) {
+              <tr class="transition-colors hover:bg-canvas/60">
+                <td class="font-semibold text-ink">{{ item.clienteNombre || clienteNombre(item.clienteId) }}</td>
+                <td class="text-muted">{{ item.servicioNombre || servicioNombre(item.servicioId) }}</td>
+                <td class="text-muted">{{ item.especialistaNombre || especialistaNombre(item.especialistaId) }}</td>
+                <td class="whitespace-nowrap text-muted">{{ item.fecha }}</td>
+                <td class="whitespace-nowrap text-muted">{{ item.horaInicio }} - {{ item.horaFin || '—' }}</td>
+                <td><span class="status-badge">{{ item.estado }}</span></td>
+                <td class="whitespace-nowrap font-semibold text-bronze">
+                  {{ item.total !== undefined && item.total !== null ? 'S/ ' + item.total.toFixed(2) : '—' }}
+                </td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" class="btn-icon" aria-label="Editar cita" (click)="openEdit(item)">
+                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                    </button>
+                    <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar cita" (click)="confirmTarget.set(item)">
+                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="px-5 py-12 text-center text-sm text-muted">No se encontraron citas.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="editing() ? 'Editar cita' : 'Nueva cita'"
+  subtitle="El horario de finalización y el total se calculan automáticamente."
+  [busy]="saving()"
+  (close)="closeModal()"
+  (save)="save()"
+>
+  <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
+    <div>
+      <label class="label-field" for="cita-cliente">Cliente *</label>
+      <select id="cita-cliente" formControlName="clienteId" class="input-field">
+        <option [ngValue]="null" disabled>Selecciona un cliente</option>
+        @for (cliente of clientes(); track cliente.id) {
+          <option [ngValue]="cliente.id">{{ cliente.nombres }}</option>
+        }
+      </select>
+      @if (form.controls.clienteId.invalid && form.controls.clienteId.touched) {
+        <p class="form-error">Selecciona un cliente.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-servicio">Servicio *</label>
+      <select id="cita-servicio" formControlName="servicioId" class="input-field">
+        <option [ngValue]="null" disabled>Selecciona un servicio</option>
+        @for (servicio of servicios(); track servicio.id) {
+          <option [ngValue]="servicio.id">{{ servicio.nombre }}</option>
+        }
+      </select>
+      @if (form.controls.servicioId.invalid && form.controls.servicioId.touched) {
+        <p class="form-error">Selecciona un servicio.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-especialista">Especialista *</label>
+      <select id="cita-especialista" formControlName="especialistaId" class="input-field">
+        <option [ngValue]="null" disabled>Selecciona un especialista</option>
+        @for (especialista of especialistas(); track especialista.id) {
+          <option [ngValue]="especialista.id">{{ especialista.nombres }}</option>
+        }
+      </select>
+      @if (form.controls.especialistaId.invalid && form.controls.especialistaId.touched) {
+        <p class="form-error">Selecciona un especialista.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-fecha">Fecha *</label>
+      <input id="cita-fecha" type="date" formControlName="fecha" class="input-field" />
+      @if (form.controls.fecha.invalid && form.controls.fecha.touched) {
+        <p class="form-error">Selecciona una fecha.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-hora">Hora de inicio *</label>
+      <input id="cita-hora" type="time" formControlName="horaInicio" class="input-field" />
+      @if (form.controls.horaInicio.invalid && form.controls.horaInicio.touched) {
+        <p class="form-error">Selecciona una hora.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-estado">Estado *</label>
+      <select id="cita-estado" formControlName="estado" class="input-field">
+        @for (estado of estados; track estado) {
+          <option [value]="estado">{{ estado }}</option>
+        }
+      </select>
+    </div>
+
+    <div>
+      <label class="label-field" for="cita-pago">Método de pago</label>
+      <select id="cita-pago" formControlName="metodoPago" class="input-field">
+        <option value="">Sin especificar</option>
+        @for (metodo of metodosPago; track metodo) {
+          <option [value]="metodo">{{ metodo }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="label-field" for="cita-observaciones">Observaciones</label>
+      <textarea id="cita-observaciones" formControlName="observaciones" rows="3" class="input-field resize-none" placeholder="Notas para la atención"></textarea>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [open]="confirmTarget() !== null"
+  title="Eliminar cita"
+  subtitle="¿Deseas eliminar esta cita de la agenda?"
+  saveLabel="Eliminar"
+  [danger]="true"
+  (close)="confirmTarget.set(null)"
+  (save)="confirmDelete()"
+>
+  <p class="text-sm leading-6 text-muted">Esta acción no se puede deshacer. La cita desaparecerá de la agenda.</p>
+</app-modal>

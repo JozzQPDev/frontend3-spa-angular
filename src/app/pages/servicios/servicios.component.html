@@ -1,0 +1,133 @@
+<div class="space-y-6">
+  <app-crud-toolbar
+    title="Servicios"
+    subtitle="Catálogo unisex de estética, spa y grooming."
+    newLabel="Nuevo servicio"
+    searchPlaceholder="Buscar servicio o categoría..."
+    [searchValue]="search()"
+    [resultCount]="filtered().length"
+    (searchChange)="search.set($event)"
+    (create)="openNew()"
+  />
+
+  <section class="surface-card overflow-hidden">
+    @if (loading()) {
+      <app-loader message="Cargando servicios..." />
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Servicio</th>
+              <th>Categoría</th>
+              <th>Duración</th>
+              <th>Precio base</th>
+              <th>Comisión</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtered(); track item.id) {
+              <tr class="transition-colors hover:bg-canvas/60">
+                <td>
+                  <p class="font-semibold text-ink">{{ item.nombre }}</p>
+                  <p class="mt-0.5 max-w-md truncate text-xs text-muted">{{ item.descripcion || 'Sin descripción' }}</p>
+                </td>
+                <td><span class="status-badge">{{ item.categoriaNombre || '—' }}</span></td>
+                <td class="whitespace-nowrap text-muted">{{ item.duracionMin }} min</td>
+                <td class="whitespace-nowrap font-semibold text-bronze">S/ {{ item.precioBase.toFixed(2) }}</td>
+                <td class="whitespace-nowrap text-muted">
+                  {{ item.comisionPct !== null && item.comisionPct !== undefined ? item.comisionPct + '%' : '—' }}
+                </td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" class="btn-icon" aria-label="Editar servicio" (click)="openEdit(item)">
+                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                    </button>
+                    <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar servicio" (click)="confirmTarget.set(item)">
+                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-5 py-12 text-center text-sm text-muted">No se encontraron servicios.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="editing() ? 'Editar servicio' : 'Nuevo servicio'"
+  [subtitle]="editing() ? 'Actualiza los datos del servicio.' : 'Registra un servicio en el catálogo.'"
+  [busy]="saving()"
+  (close)="closeModal()"
+  (save)="save()"
+>
+  <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
+    <div class="sm:col-span-2">
+      <label class="label-field" for="servicio-nombre">Nombre *</label>
+      <input id="servicio-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Limpieza facial profunda" />
+      @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+        <p class="form-error">El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="servicio-categoria">Categoría *</label>
+      <select id="servicio-categoria" formControlName="categoriaId" class="input-field">
+        <option [ngValue]="null" disabled>Selecciona una categoría</option>
+        @for (categoria of categorias(); track categoria.id) {
+          <option [ngValue]="categoria.id">{{ categoria.nombre }}</option>
+        }
+      </select>
+      @if (form.controls.categoriaId.invalid && form.controls.categoriaId.touched) {
+        <p class="form-error">Selecciona una categoría.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="servicio-duracion">Duración (min) *</label>
+      <input id="servicio-duracion" type="number" min="1" formControlName="duracionMin" class="input-field" />
+      @if (form.controls.duracionMin.invalid && form.controls.duracionMin.touched) {
+        <p class="form-error">Ingresa una duración válida.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="servicio-precio">Precio base *</label>
+      <input id="servicio-precio" type="number" min="0" step="0.01" formControlName="precioBase" class="input-field" />
+      @if (form.controls.precioBase.invalid && form.controls.precioBase.touched) {
+        <p class="form-error">Ingresa un precio válido.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="servicio-comision">Comisión (%)</label>
+      <input id="servicio-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional" />
+    </div>
+
+    <div class="sm:col-span-2">
+      <label class="label-field" for="servicio-descripcion">Descripción</label>
+      <textarea id="servicio-descripcion" formControlName="descripcion" rows="3" class="input-field resize-none" placeholder="Describe la experiencia del servicio"></textarea>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [open]="confirmTarget() !== null"
+  title="Eliminar servicio"
+  [subtitle]="'¿Deseas eliminar “' + confirmTarget()?.nombre + '”?'"
+  saveLabel="Eliminar"
+  [danger]="true"
+  (close)="confirmTarget.set(null)"
+  (save)="confirmDelete()"
+>
+  <p class="text-sm leading-6 text-muted">Esta acción no se puede deshacer. El servicio dejará de estar disponible en el catálogo.</p>
+</app-modal>

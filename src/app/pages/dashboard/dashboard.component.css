@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #1A2F2D 0%, #233D3B 55%, #2E4C49 100%);
+  box-shadow: 0 12px 30px rgba(26, 47, 45, 0.18);
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-glow-one {
+  top: -7rem;
+  right: -4rem;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-glow-two {
+  bottom: -9rem;
+  left: 25%;
+  width: 24rem;
+  height: 24rem;
+  background: rgba(176, 141, 87, 0.12);
+}
+
+.donut {
+  width: 152px;
+  height: 152px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+}
+
+.donut-center {
+  position: relative;
+  z-index: 1;
+  width: 108px;
+  height: 108px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(27, 34, 33, 0.08);
+}

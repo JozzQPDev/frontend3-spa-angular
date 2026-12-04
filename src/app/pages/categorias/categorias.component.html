@@ -1,0 +1,88 @@
+<div class="space-y-6">
+  <app-crud-toolbar
+    title="Categorías"
+    subtitle="Organiza las áreas de atención del spa."
+    newLabel="Nueva categoría"
+    searchPlaceholder="Buscar categoría..."
+    [searchValue]="search()"
+    [resultCount]="filtered().length"
+    (searchChange)="search.set($event)"
+    (create)="openNew()"
+  />
+
+  <section class="surface-card overflow-hidden">
+    @if (loading()) {
+      <app-loader message="Cargando categorías..." />
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filtered(); track item.id) {
+              <tr class="transition-colors hover:bg-canvas/60">
+                <td class="font-semibold text-ink">{{ item.nombre }}</td>
+                <td class="max-w-xl text-muted">{{ item.descripcion || '—' }}</td>
+                <td>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" class="btn-icon" aria-label="Editar categoría" (click)="openEdit(item)">
+                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                    </button>
+                    <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar categoría" (click)="confirmTarget.set(item)">
+                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="3" class="px-5 py-12 text-center text-sm text-muted">No se encontraron categorías.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
+
+<app-modal
+  [open]="modalOpen()"
+  [title]="editing() ? 'Editar categoría' : 'Nueva categoría'"
+  [subtitle]="editing() ? 'Actualiza los datos de la categoría.' : 'Registra una nueva área de atención.'"
+  [busy]="saving()"
+  (close)="closeModal()"
+  (save)="save()"
+>
+  <form [formGroup]="form" class="grid gap-4" novalidate>
+    <div>
+      <label class="label-field" for="categoria-nombre">Nombre *</label>
+      <input id="categoria-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Corporal" />
+      @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+        <p class="form-error">El nombre es obligatorio.</p>
+      }
+    </div>
+
+    <div>
+      <label class="label-field" for="categoria-descripcion">Descripción</label>
+      <textarea id="categoria-descripcion" formControlName="descripcion" rows="3" class="input-field resize-none" placeholder="Describe los servicios incluidos"></textarea>
+    </div>
+  </form>
+</app-modal>
+
+<app-modal
+  [open]="confirmTarget() !== null"
+  title="Eliminar categoría"
+  [subtitle]="'¿Deseas eliminar “' + confirmTarget()?.nombre + '”?'"
+  saveLabel="Eliminar"
+  [danger]="true"
+  (close)="confirmTarget.set(null)"
+  (save)="confirmDelete()"
+>
+  <p class="text-sm leading-6 text-muted">Esta acción no se puede deshacer. Verifica que la categoría no tenga servicios asociados.</p>
+</app-modal>

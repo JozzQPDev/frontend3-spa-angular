@@ -1,0 +1,13 @@
+@if (bootstrap.ready() && !bootstrap.error()) {
+  <router-outlet />
+} @else {
+  <app-loader
+    [fullScreen]="true"
+    [error]="bootstrap.error()"
+    message="Conectando con el servidor..."
+    (retry)="retry()"
+    (continueAnyway)="continueAnyway()"
+  />
+}
+
+<app-toast />
