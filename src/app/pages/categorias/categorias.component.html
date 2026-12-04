@@ -8,11 +8,11 @@
     [resultCount]="filtered().length"
     (searchChange)="search.set($event)"
     (create)="openNew()"
-  />
+  ></app-crud-toolbar>
 
   <section class="surface-card overflow-hidden">
     @if (loading()) {
-      <app-loader message="Cargando categorías..." />
+      <app-loader message="Cargando categorías..." ></app-loader>
     } @else {
       <div class="overflow-x-auto">
         <table class="data-table">
@@ -31,10 +31,10 @@
                 <td>
                   <div class="flex justify-end gap-2">
                     <button type="button" class="btn-icon" aria-label="Editar categoría" (click)="openEdit(item)">
-                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="EditIcon" [size]="16"></svg>
                     </button>
                     <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar categoría" (click)="confirmTarget.set(item)">
-                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="DeleteIcon" [size]="16"></svg>
                     </button>
                   </div>
                 </td>
@@ -62,7 +62,7 @@
   <form [formGroup]="form" class="grid gap-4" novalidate>
     <div>
       <label class="label-field" for="categoria-nombre">Nombre *</label>
-      <input id="categoria-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Corporal" />
+      <input id="categoria-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Corporal"  />
       @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
         <p class="form-error">El nombre es obligatorio.</p>
       }

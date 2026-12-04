@@ -1,9 +1,9 @@
 import { Component, HostListener, input, output } from '@angular/core';
-import { LoaderCircle, LucideAngularModule, X } from '@lucide/angular';
+import { LucideLoaderCircle, LucideDynamicIcon, LucideX } from '@lucide/angular';
 
 @Component({
   selector: 'app-modal',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   template: `
     @if (open()) {
       <div class="fixed inset-0 z-[60] flex items-center justify-center p-4">
@@ -22,12 +22,12 @@ import { LoaderCircle, LucideAngularModule, X } from '@lucide/angular';
               }
             </div>
             <button type="button" class="btn-icon" aria-label="Cerrar" (click)="close.emit()">
-              <lucide-icon [img]="CloseIcon" [size]="18"></lucide-icon>
+              <svg [lucideIcon]="CloseIcon" [size]="18"></svg>
             </button>
           </header>
 
           <div class="overflow-y-auto px-6 py-5">
-            <ng-content />
+            <ng-content  />
           </div>
 
           <footer class="flex items-center justify-end gap-3 border-t border-line bg-canvas/60 px-6 py-4">
@@ -39,7 +39,7 @@ import { LoaderCircle, LucideAngularModule, X } from '@lucide/angular';
             } @else {
               <button type="button" class="btn-primary" [disabled]="busy()" (click)="save.emit()">
                 @if (busy()) {
-                  <lucide-icon [img]="SpinnerIcon" [size]="16" class="animate-spin-slow"></lucide-icon>
+                  <svg [lucideIcon]="SpinnerIcon" [size]="16" class="animate-spin-slow"></svg>
                 }
                 {{ saveLabel() }}
               </button>
@@ -61,8 +61,8 @@ export class ModalComponent {
   readonly close = output<void>();
   readonly save = output<void>();
 
-  readonly CloseIcon = X;
-  readonly SpinnerIcon = LoaderCircle;
+  readonly CloseIcon = LucideX;
+  readonly SpinnerIcon = LucideLoaderCircle;
 
   @HostListener('document:keydown.escape')
   onEscape(): void {

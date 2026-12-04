@@ -1,17 +1,17 @@
 import { Component, inject } from '@angular/core';
 import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  LucideAngularModule,
-  X,
-  LucideIconData
+  LucideCircleAlert,
+  LucideCircleCheck,
+  LucideInfo,
+  LucideDynamicIcon,
+  LucideX,
+  LucideIconInput
 } from '@lucide/angular';
 import { ToastService, ToastType } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-toast',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   template: `
     <div class="pointer-events-none fixed bottom-6 right-6 z-[80] flex w-[min(24rem,calc(100vw-3rem))] flex-col gap-3">
       @for (toast of toastService.messages(); track toast.id) {
@@ -20,11 +20,11 @@ import { ToastService, ToastType } from '../../core/services/toast.service';
           [style.border-left]="'4px solid ' + accent(toast.type)"
         >
           <span class="mt-0.5" [style.color]="accent(toast.type)">
-            <lucide-icon [img]="iconFor(toast.type)" [size]="18"></lucide-icon>
+            <svg [lucideIcon]="iconFor(toast.type)" [size]="18"></svg>
           </span>
           <p class="flex-1 text-sm leading-6 text-ink">{{ toast.message }}</p>
           <button type="button" class="text-muted transition hover:text-forest" (click)="toastService.dismiss(toast.id)">
-            <lucide-icon [img]="CloseIcon" [size]="16"></lucide-icon>
+            <svg [lucideIcon]="CloseIcon" [size]="16"></svg>
           </button>
         </div>
       }
@@ -34,12 +34,12 @@ import { ToastService, ToastType } from '../../core/services/toast.service';
 export class ToastComponent {
   readonly toastService = inject(ToastService);
 
-  readonly CloseIcon = X;
+  readonly CloseIcon = LucideX;
 
-  private readonly icons: Record<ToastType, LucideIconData> = {
-    success: CircleCheck,
-    error: CircleAlert,
-    info: Info
+  private readonly icons: Record<ToastType, LucideIconInput> = {
+    success: LucideCircleCheck,
+    error: LucideCircleAlert,
+    info: LucideInfo
   };
 
   private readonly accents: Record<ToastType, string> = {
@@ -48,7 +48,7 @@ export class ToastComponent {
     info: '#B08D57'
   };
 
-  iconFor(type: ToastType): LucideIconData {
+  iconFor(type: ToastType): LucideIconInput {
     return this.icons[type];
   }
 

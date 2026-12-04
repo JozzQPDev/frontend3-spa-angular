@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
+import { LucideDynamicIcon, LucidePencil, LucideTrash2 } from '@lucide/angular';
 import { Categoria } from '../../core/models/categoria.model';
 import { CategoriasService } from '../../core/services/categorias.service';
 import { ToastService } from '../../core/services/toast.service';
@@ -10,7 +10,7 @@ import { ModalComponent } from '../../shared/components/modal.component';
 
 @Component({
   selector: 'app-categorias',
-  imports: [ReactiveFormsModule, LucideAngularModule, CrudToolbarComponent, LoaderComponent, ModalComponent],
+  imports: [ReactiveFormsModule, LucideDynamicIcon, CrudToolbarComponent, LoaderComponent, ModalComponent],
   templateUrl: './categorias.component.html',
   styleUrl: './categorias.component.css'
 })
@@ -31,8 +31,8 @@ export class CategoriasComponent {
     descripcion: new FormControl('', { nonNullable: true })
   });
 
-  readonly EditIcon = Pencil;
-  readonly DeleteIcon = Trash2;
+  readonly EditIcon = LucidePencil;
+  readonly DeleteIcon = LucideTrash2;
 
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();

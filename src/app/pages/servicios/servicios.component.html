@@ -8,11 +8,11 @@
     [resultCount]="filtered().length"
     (searchChange)="search.set($event)"
     (create)="openNew()"
-  />
+  ></app-crud-toolbar>
 
   <section class="surface-card overflow-hidden">
     @if (loading()) {
-      <app-loader message="Cargando servicios..." />
+      <app-loader message="Cargando servicios..." ></app-loader>
     } @else {
       <div class="overflow-x-auto">
         <table class="data-table">
@@ -42,10 +42,10 @@
                 <td>
                   <div class="flex justify-end gap-2">
                     <button type="button" class="btn-icon" aria-label="Editar servicio" (click)="openEdit(item)">
-                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="EditIcon" [size]="16"></svg>
                     </button>
                     <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar servicio" (click)="confirmTarget.set(item)">
-                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="DeleteIcon" [size]="16"></svg>
                     </button>
                   </div>
                 </td>
@@ -73,7 +73,7 @@
   <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
     <div class="sm:col-span-2">
       <label class="label-field" for="servicio-nombre">Nombre *</label>
-      <input id="servicio-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Limpieza facial profunda" />
+      <input id="servicio-nombre" formControlName="nombre" class="input-field" placeholder="Ej. Limpieza facial profunda"  />
       @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
         <p class="form-error">El nombre es obligatorio.</p>
       }
@@ -94,7 +94,7 @@
 
     <div>
       <label class="label-field" for="servicio-duracion">Duración (min) *</label>
-      <input id="servicio-duracion" type="number" min="1" formControlName="duracionMin" class="input-field" />
+      <input id="servicio-duracion" type="number" min="1" formControlName="duracionMin" class="input-field"  />
       @if (form.controls.duracionMin.invalid && form.controls.duracionMin.touched) {
         <p class="form-error">Ingresa una duración válida.</p>
       }
@@ -102,7 +102,7 @@
 
     <div>
       <label class="label-field" for="servicio-precio">Precio base *</label>
-      <input id="servicio-precio" type="number" min="0" step="0.01" formControlName="precioBase" class="input-field" />
+      <input id="servicio-precio" type="number" min="0" step="0.01" formControlName="precioBase" class="input-field"  />
       @if (form.controls.precioBase.invalid && form.controls.precioBase.touched) {
         <p class="form-error">Ingresa un precio válido.</p>
       }
@@ -110,7 +110,7 @@
 
     <div>
       <label class="label-field" for="servicio-comision">Comisión (%)</label>
-      <input id="servicio-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional" />
+      <input id="servicio-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional"  />
     </div>
 
     <div class="sm:col-span-2">

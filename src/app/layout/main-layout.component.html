@@ -2,7 +2,7 @@
   <aside class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-surface px-5 py-6 lg:flex">
     <a routerLink="/dashboard" class="flex items-center gap-3 px-2">
       <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-white">
-        <lucide-icon [img]="LogoIcon" [size]="20"></lucide-icon>
+        <svg [lucideIcon]="LogoIcon" [size]="20"></svg>
       </span>
       <span>
         <strong class="block font-display text-lg leading-tight text-forest">Aura</strong>
@@ -18,7 +18,7 @@
           [routerLinkActiveOptions]="{ exact: item.exact }"
           class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-sage hover:text-forest"
         >
-          <lucide-icon [img]="item.icon" [size]="18"></lucide-icon>
+          <svg [lucideIcon]="item.icon" [size]="18"></svg>
           {{ item.label }}
         </a>
       }
@@ -30,7 +30,7 @@
     </div>
 
     <button type="button" class="mt-4 flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-red-50 hover:text-red-600" (click)="logout()">
-      <lucide-icon [img]="LogoutIcon" [size]="18"></lucide-icon>
+      <svg [lucideIcon]="LogoutIcon" [size]="18"></svg>
       Cerrar sesión
     </button>
   </aside>
@@ -42,12 +42,12 @@
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-white">
-              <lucide-icon [img]="LogoIcon" [size]="20"></lucide-icon>
+              <svg [lucideIcon]="LogoIcon" [size]="20"></svg>
             </span>
             <strong class="font-display text-lg text-forest">Aura</strong>
           </div>
           <button type="button" class="btn-icon" aria-label="Cerrar menú" (click)="closeMobile()">
-            <lucide-icon [img]="CloseIcon" [size]="18"></lucide-icon>
+            <svg [lucideIcon]="CloseIcon" [size]="18"></svg>
           </button>
         </div>
 
@@ -60,14 +60,14 @@
               class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-sage hover:text-forest"
               (click)="closeMobile()"
             >
-              <lucide-icon [img]="item.icon" [size]="18"></lucide-icon>
+              <svg [lucideIcon]="item.icon" [size]="18"></svg>
               {{ item.label }}
             </a>
           }
         </nav>
 
         <button type="button" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted hover:bg-red-50 hover:text-red-600" (click)="logout()">
-          <lucide-icon [img]="LogoutIcon" [size]="18"></lucide-icon>
+          <svg [lucideIcon]="LogoutIcon" [size]="18"></svg>
           Cerrar sesión
         </button>
       </aside>
@@ -78,7 +78,7 @@
     <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-6">
       <div class="flex items-center gap-3">
         <button type="button" class="btn-icon lg:hidden" aria-label="Abrir menú" (click)="mobileOpen.set(true)">
-          <lucide-icon [img]="MenuIcon" [size]="20"></lucide-icon>
+          <svg [lucideIcon]="MenuIcon" [size]="20"></svg>
         </button>
         <div class="hidden sm:block">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">Panel de gestión</p>
@@ -95,13 +95,13 @@
           {{ initials() }}
         </span>
         <button type="button" class="btn-icon" aria-label="Cerrar sesión" (click)="logout()">
-          <lucide-icon [img]="LogoutIcon" [size]="18"></lucide-icon>
+          <svg [lucideIcon]="LogoutIcon" [size]="18"></svg>
         </button>
       </div>
     </header>
 
     <main class="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
-      <router-outlet />
+      <router-outlet  />
     </main>
   </div>
 </div>

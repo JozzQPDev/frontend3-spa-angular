@@ -2,13 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { ArrowRight, Leaf, LoaderCircle, Lock, LucideAngularModule, Mail, Scissors, ShieldCheck, Sparkles } from '@lucide/angular';
+import { LucideArrowRight, LucideLeaf, LucideLoaderCircle, LucideLock, LucideDynamicIcon, LucideMail, LucideScissors, LucideShieldCheck, LucideSparkles } from '@lucide/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, LucideAngularModule],
+  imports: [ReactiveFormsModule, LucideDynamicIcon],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
@@ -24,14 +24,14 @@ export class LoginComponent {
     password: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(4)] })
   });
 
-  readonly LogoIcon = Sparkles;
-  readonly MailIcon = Mail;
-  readonly LockIcon = Lock;
-  readonly ArrowIcon = ArrowRight;
-  readonly SpinnerIcon = LoaderCircle;
-  readonly ShieldIcon = ShieldCheck;
-  readonly LeafIcon = Leaf;
-  readonly ScissorsIcon = Scissors;
+  readonly LogoIcon = LucideSparkles;
+  readonly MailIcon = LucideMail;
+  readonly LockIcon = LucideLock;
+  readonly ArrowIcon = LucideArrowRight;
+  readonly SpinnerIcon = LucideLoaderCircle;
+  readonly ShieldIcon = LucideShieldCheck;
+  readonly LeafIcon = LucideLeaf;
+  readonly ScissorsIcon = LucideScissors;
 
   submit(): void {
     if (this.form.invalid) {

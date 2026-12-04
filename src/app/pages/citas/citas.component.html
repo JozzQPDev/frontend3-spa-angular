@@ -8,7 +8,7 @@
     [resultCount]="filtered().length"
     (searchChange)="search.set($event)"
     (create)="openNew()"
-  />
+  ></app-crud-toolbar>
 
   <div class="flex flex-wrap items-center gap-3">
     <label class="text-xs font-semibold uppercase tracking-wide text-muted" for="filtro-especialista">Filtrar por especialista</label>
@@ -22,7 +22,7 @@
 
   <section class="surface-card overflow-hidden">
     @if (loading()) {
-      <app-loader message="Cargando citas..." />
+      <app-loader message="Cargando citas..." ></app-loader>
     } @else {
       <div class="overflow-x-auto">
         <table class="data-table">
@@ -53,10 +53,10 @@
                 <td>
                   <div class="flex justify-end gap-2">
                     <button type="button" class="btn-icon" aria-label="Editar cita" (click)="openEdit(item)">
-                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="EditIcon" [size]="16"></svg>
                     </button>
                     <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar cita" (click)="confirmTarget.set(item)">
-                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="DeleteIcon" [size]="16"></svg>
                     </button>
                   </div>
                 </td>
@@ -123,7 +123,7 @@
 
     <div>
       <label class="label-field" for="cita-fecha">Fecha *</label>
-      <input id="cita-fecha" type="date" formControlName="fecha" class="input-field" />
+      <input id="cita-fecha" type="date" formControlName="fecha" class="input-field"  />
       @if (form.controls.fecha.invalid && form.controls.fecha.touched) {
         <p class="form-error">Selecciona una fecha.</p>
       }
@@ -131,7 +131,7 @@
 
     <div>
       <label class="label-field" for="cita-hora">Hora de inicio *</label>
-      <input id="cita-hora" type="time" formControlName="horaInicio" class="input-field" />
+      <input id="cita-hora" type="time" formControlName="horaInicio" class="input-field"  />
       @if (form.controls.horaInicio.invalid && form.controls.horaInicio.touched) {
         <p class="form-error">Selecciona una hora.</p>
       }

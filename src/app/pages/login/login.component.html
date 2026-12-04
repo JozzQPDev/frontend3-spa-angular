@@ -6,7 +6,7 @@
 
       <div class="relative flex items-center gap-3">
         <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-          <lucide-icon [img]="LogoIcon" [size]="22"></lucide-icon>
+          <svg [lucideIcon]="LogoIcon" [size]="22"></svg>
         </span>
         <div>
           <p class="font-display text-xl leading-tight">Aura</p>
@@ -23,15 +23,15 @@
 
       <div class="relative flex flex-wrap gap-2">
         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
-          <lucide-icon [img]="LeafIcon" [size]="14"></lucide-icon>
+          <svg [lucideIcon]="LeafIcon" [size]="14"></svg>
           Bienestar
         </span>
         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
-          <lucide-icon [img]="ScissorsIcon" [size]="14"></lucide-icon>
+          <svg [lucideIcon]="ScissorsIcon" [size]="14"></svg>
           Grooming
         </span>
         <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs">
-          <lucide-icon [img]="ShieldIcon" [size]="14"></lucide-icon>
+          <svg [lucideIcon]="ShieldIcon" [size]="14"></svg>
           Gestión segura
         </span>
       </div>
@@ -49,9 +49,9 @@
           <label class="label-field" for="email">Correo electrónico</label>
           <div class="relative">
             <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
-              <lucide-icon [img]="MailIcon" [size]="18"></lucide-icon>
+              <svg [lucideIcon]="MailIcon" [size]="18"></svg>
             </span>
-            <input id="email" type="email" formControlName="email" class="input-field pl-11" placeholder="nombre@correo.com" autocomplete="email" />
+            <input id="email" type="email" formControlName="email" class="input-field pl-11" placeholder="nombre@correo.com" autocomplete="email"  />
           </div>
           @if (form.controls.email.invalid && form.controls.email.touched) {
             <p class="form-error">Ingresa un correo válido.</p>
@@ -62,9 +62,9 @@
           <label class="label-field" for="password">Contraseña</label>
           <div class="relative">
             <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
-              <lucide-icon [img]="LockIcon" [size]="18"></lucide-icon>
+              <svg [lucideIcon]="LockIcon" [size]="18"></svg>
             </span>
-            <input id="password" type="password" formControlName="password" class="input-field pl-11" placeholder="••••••••" autocomplete="current-password" />
+            <input id="password" type="password" formControlName="password" class="input-field pl-11" placeholder="••••••••" autocomplete="current-password"  />
           </div>
           @if (form.controls.password.invalid && form.controls.password.touched) {
             <p class="form-error">La contraseña debe tener al menos 4 caracteres.</p>
@@ -73,11 +73,11 @@
 
         <button type="submit" class="btn-primary w-full py-3" [disabled]="loading()">
           @if (loading()) {
-            <lucide-icon [img]="SpinnerIcon" [size]="18" class="animate-spin-slow"></lucide-icon>
+            <svg [lucideIcon]="SpinnerIcon" [size]="18" class="animate-spin-slow"></svg>
             Verificando...
           } @else {
             Ingresar al panel
-            <lucide-icon [img]="ArrowIcon" [size]="18"></lucide-icon>
+            <svg [lucideIcon]="ArrowIcon" [size]="18"></svg>
           }
         </button>
       </form>

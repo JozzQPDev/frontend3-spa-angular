@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
+import { LucideDynamicIcon, LucidePencil, LucideTrash2 } from '@lucide/angular';
 import { Cliente } from '../../core/models/cliente.model';
 import { Cita, CitaPayload } from '../../core/models/cita.model';
 import { Especialista } from '../../core/models/especialista.model';
@@ -18,7 +18,7 @@ import { ModalComponent } from '../../shared/components/modal.component';
 
 @Component({
   selector: 'app-citas',
-  imports: [ReactiveFormsModule, LucideAngularModule, CrudToolbarComponent, LoaderComponent, ModalComponent],
+  imports: [ReactiveFormsModule, LucideDynamicIcon, CrudToolbarComponent, LoaderComponent, ModalComponent],
   templateUrl: './citas.component.html',
   styleUrl: './citas.component.css'
 })
@@ -58,8 +58,8 @@ export class CitasComponent {
     observaciones: new FormControl('', { nonNullable: true })
   });
 
-  readonly EditIcon = Pencil;
-  readonly DeleteIcon = Trash2;
+  readonly EditIcon = LucidePencil;
+  readonly DeleteIcon = LucideTrash2;
 
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();

@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
-import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
+import { LucideDynamicIcon, LucidePencil, LucideTrash2 } from '@lucide/angular';
 import { Categoria } from '../../core/models/categoria.model';
 import { Servicio, ServicioPayload } from '../../core/models/servicio.model';
 import { CategoriasService } from '../../core/services/categorias.service';
@@ -13,7 +13,7 @@ import { ModalComponent } from '../../shared/components/modal.component';
 
 @Component({
   selector: 'app-servicios',
-  imports: [ReactiveFormsModule, LucideAngularModule, CrudToolbarComponent, LoaderComponent, ModalComponent],
+  imports: [ReactiveFormsModule, LucideDynamicIcon, CrudToolbarComponent, LoaderComponent, ModalComponent],
   templateUrl: './servicios.component.html',
   styleUrl: './servicios.component.css'
 })
@@ -40,8 +40,8 @@ export class ServiciosComponent {
     comisionPct: new FormControl<number | null>(null, [Validators.min(0), Validators.max(100)])
   });
 
-  readonly EditIcon = Pencil;
-  readonly DeleteIcon = Trash2;
+  readonly EditIcon = LucidePencil;
+  readonly DeleteIcon = LucideTrash2;
 
   readonly filtered = computed(() => {
     const term = this.search().trim().toLowerCase();

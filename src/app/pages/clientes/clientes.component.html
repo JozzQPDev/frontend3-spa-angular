@@ -8,11 +8,11 @@
     [resultCount]="filtered().length"
     (searchChange)="search.set($event)"
     (create)="openNew()"
-  />
+  ></app-crud-toolbar>
 
   <section class="surface-card overflow-hidden">
     @if (loading()) {
-      <app-loader message="Cargando clientes..." />
+      <app-loader message="Cargando clientes..." ></app-loader>
     } @else {
       <div class="overflow-x-auto">
         <table class="data-table">
@@ -37,10 +37,10 @@
                 <td>
                   <div class="flex justify-end gap-2">
                     <button type="button" class="btn-icon" aria-label="Editar cliente" (click)="openEdit(item)">
-                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="EditIcon" [size]="16"></svg>
                     </button>
                     <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar cliente" (click)="confirmTarget.set(item)">
-                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="DeleteIcon" [size]="16"></svg>
                     </button>
                   </div>
                 </td>
@@ -68,7 +68,7 @@
   <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
     <div>
       <label class="label-field" for="cliente-nombres">Nombres *</label>
-      <input id="cliente-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos" />
+      <input id="cliente-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos"  />
       @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
         <p class="form-error">Los nombres son obligatorios.</p>
       }
@@ -76,7 +76,7 @@
 
     <div>
       <label class="label-field" for="cliente-documento">Documento *</label>
-      <input id="cliente-documento" formControlName="documento" class="input-field" placeholder="DNI o documento" />
+      <input id="cliente-documento" formControlName="documento" class="input-field" placeholder="DNI o documento"  />
       @if (form.controls.documento.invalid && form.controls.documento.touched) {
         <p class="form-error">El documento es obligatorio.</p>
       }
@@ -84,12 +84,12 @@
 
     <div>
       <label class="label-field" for="cliente-telefono">Teléfono</label>
-      <input id="cliente-telefono" formControlName="telefono" class="input-field" placeholder="999000111" />
+      <input id="cliente-telefono" formControlName="telefono" class="input-field" placeholder="999000111"  />
     </div>
 
     <div>
       <label class="label-field" for="cliente-email">Correo electrónico</label>
-      <input id="cliente-email" type="email" formControlName="email" class="input-field" placeholder="nombre@correo.com" />
+      <input id="cliente-email" type="email" formControlName="email" class="input-field" placeholder="nombre@correo.com"  />
       @if (form.controls.email.invalid && form.controls.email.touched) {
         <p class="form-error">Ingresa un correo válido.</p>
       }
@@ -97,12 +97,12 @@
 
     <div>
       <label class="label-field" for="cliente-nacimiento">Fecha de nacimiento</label>
-      <input id="cliente-nacimiento" type="date" formControlName="fechaNacimiento" class="input-field" />
+      <input id="cliente-nacimiento" type="date" formControlName="fechaNacimiento" class="input-field"  />
     </div>
 
     <div>
       <label class="label-field" for="cliente-alergias">Alergias / notas</label>
-      <input id="cliente-alergias" formControlName="alergiasNotas" class="input-field" placeholder="Ej. Fragancias cítricas" />
+      <input id="cliente-alergias" formControlName="alergiasNotas" class="input-field" placeholder="Ej. Fragancias cítricas"  />
     </div>
 
     <div class="sm:col-span-2">

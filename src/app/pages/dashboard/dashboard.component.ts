@@ -2,20 +2,20 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import {
-  ArrowRight,
-  CalendarCheck,
-  CalendarDays,
-  ChartNoAxesCombined,
-  Clock,
-  LucideAngularModule,
-  LucideIconData,
-  Scissors,
-  Sparkles,
-  Tags,
-  TrendingUp,
-  UserRound,
-  Users,
-  Wallet
+  LucideArrowRight,
+  LucideCalendarCheck,
+  LucideCalendarDays,
+  LucideChartNoAxesCombined,
+  LucideClock,
+  LucideDynamicIcon,
+  LucideIconInput,
+  LucideScissors,
+  LucideSparkles,
+  LucideTags,
+  LucideTrendingUp,
+  LucideUserRound,
+  LucideUsers,
+  LucideWallet
 } from '@lucide/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { CategoriasService } from '../../core/services/categorias.service';
@@ -32,14 +32,14 @@ interface Kpi {
   value: string;
   tag: string;
   hint: string;
-  icon: LucideIconData;
+  icon: LucideIconInput;
 }
 
 interface QuickLink {
   label: string;
   description: string;
   path: string;
-  icon: LucideIconData;
+  icon: LucideIconInput;
 }
 
 interface MetricBar {
@@ -57,7 +57,7 @@ interface StatusSlice {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterLink, LucideAngularModule, LoaderComponent],
+  imports: [RouterLink, LucideDynamicIcon, LoaderComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css'
 })
@@ -124,28 +124,28 @@ export class DashboardComponent {
         value: String(data?.totalClientes ?? 0),
         tag: 'Clientes',
         hint: 'Fichas activas en el sistema',
-        icon: Users
+        icon: LucideUsers
       },
       {
         label: 'Servicios activos',
         value: String(data?.serviciosActivos ?? 0),
         tag: 'Catálogo',
         hint: `${this.categoriasCount()} categorías disponibles`,
-        icon: Scissors
+        icon: LucideScissors
       },
       {
         label: 'Citas pendientes',
         value: String(data?.citasPendientes ?? 0),
         tag: 'Agenda',
         hint: `${this.todayCitas().length} citas programadas hoy`,
-        icon: CalendarDays
+        icon: LucideCalendarDays
       },
       {
         label: 'Ingresos completados',
         value: this.formatCurrency(data?.ingresosCompletados ?? 0),
         tag: 'Ingresos',
         hint: `${this.formatCurrency(this.ingresosHoy())} registrados hoy`,
-        icon: Wallet
+        icon: LucideWallet
       }
     ];
   });
@@ -193,21 +193,21 @@ export class DashboardComponent {
   readonly topServices = computed<MetricBar[]>(() => this.groupBy(this.activeCitas(), (cita) => cita.servicioNombre ?? 'Servicio'));
 
   readonly quickLinks: QuickLink[] = [
-    { label: 'Citas', description: 'Organiza la agenda', path: '/citas', icon: CalendarDays },
-    { label: 'Servicios', description: 'Administra el catálogo', path: '/servicios', icon: Scissors },
-    { label: 'Categorías', description: 'Clasifica los servicios', path: '/categorias', icon: Tags },
-    { label: 'Clientes', description: 'Gestiona fichas', path: '/clientes', icon: Users },
-    { label: 'Especialistas', description: 'Administra el equipo', path: '/especialistas', icon: UserRound }
+    { label: 'Citas', description: 'Organiza la agenda', path: '/citas', icon: LucideCalendarDays },
+    { label: 'Servicios', description: 'Administra el catálogo', path: '/servicios', icon: LucideScissors },
+    { label: 'Categorías', description: 'Clasifica los servicios', path: '/categorias', icon: LucideTags },
+    { label: 'Clientes', description: 'Gestiona fichas', path: '/clientes', icon: LucideUsers },
+    { label: 'Especialistas', description: 'Administra el equipo', path: '/especialistas', icon: LucideUserRound }
   ];
 
-  readonly ClockIcon = Clock;
-  readonly CalendarIcon = CalendarDays;
-  readonly CalendarCheckIcon = CalendarCheck;
-  readonly SparkleIcon = Sparkles;
-  readonly ArrowIcon = ArrowRight;
-  readonly TrendIcon = TrendingUp;
-  readonly ChartIcon = ChartNoAxesCombined;
-  readonly ScissorsIcon = Scissors;
+  readonly ClockIcon = LucideClock;
+  readonly CalendarIcon = LucideCalendarDays;
+  readonly CalendarCheckIcon = LucideCalendarCheck;
+  readonly SparkleIcon = LucideSparkles;
+  readonly ArrowIcon = LucideArrowRight;
+  readonly TrendIcon = LucideTrendingUp;
+  readonly ChartIcon = LucideChartNoAxesCombined;
+  readonly ScissorsIcon = LucideScissors;
 
   constructor() {
     this.load();

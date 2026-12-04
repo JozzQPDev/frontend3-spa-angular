@@ -8,11 +8,11 @@
     [resultCount]="filtered().length"
     (searchChange)="search.set($event)"
     (create)="openNew()"
-  />
+  ></app-crud-toolbar>
 
   <section class="surface-card overflow-hidden">
     @if (loading()) {
-      <app-loader message="Cargando especialistas..." />
+      <app-loader message="Cargando especialistas..." ></app-loader>
     } @else {
       <div class="overflow-x-auto">
         <table class="data-table">
@@ -42,10 +42,10 @@
                 <td>
                   <div class="flex justify-end gap-2">
                     <button type="button" class="btn-icon" aria-label="Editar especialista" (click)="openEdit(item)">
-                      <lucide-icon [img]="EditIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="EditIcon" [size]="16"></svg>
                     </button>
                     <button type="button" class="btn-icon hover:border-red-300 hover:text-red-600" aria-label="Eliminar especialista" (click)="confirmTarget.set(item)">
-                      <lucide-icon [img]="DeleteIcon" [size]="16"></lucide-icon>
+                      <svg [lucideIcon]="DeleteIcon" [size]="16"></svg>
                     </button>
                   </div>
                 </td>
@@ -73,7 +73,7 @@
   <form [formGroup]="form" class="grid gap-4 sm:grid-cols-2" novalidate>
     <div class="sm:col-span-2">
       <label class="label-field" for="especialista-nombres">Nombres *</label>
-      <input id="especialista-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos" />
+      <input id="especialista-nombres" formControlName="nombres" class="input-field" placeholder="Nombre y apellidos"  />
       @if (form.controls.nombres.invalid && form.controls.nombres.touched) {
         <p class="form-error">Los nombres son obligatorios.</p>
       }
@@ -81,12 +81,12 @@
 
     <div>
       <label class="label-field" for="especialista-especialidad">Especialidad</label>
-      <input id="especialista-especialidad" formControlName="especialidad" class="input-field" placeholder="Ej. Cosmiatra facial" />
+      <input id="especialista-especialidad" formControlName="especialidad" class="input-field" placeholder="Ej. Cosmiatra facial"  />
     </div>
 
     <div>
       <label class="label-field" for="especialista-telefono">Teléfono</label>
-      <input id="especialista-telefono" formControlName="telefono" class="input-field" placeholder="999000111" />
+      <input id="especialista-telefono" formControlName="telefono" class="input-field" placeholder="999000111"  />
     </div>
 
     <div>
@@ -101,12 +101,12 @@
 
     <div>
       <label class="label-field" for="especialista-comision">Comisión (%)</label>
-      <input id="especialista-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional" />
+      <input id="especialista-comision" type="number" min="0" max="100" step="0.01" formControlName="comisionPct" class="input-field" placeholder="Opcional"  />
     </div>
 
     <div class="sm:col-span-2">
       <label class="label-field" for="especialista-email">Correo de perfil *</label>
-      <input id="especialista-email" type="email" formControlName="profileEmail" class="input-field" placeholder="nombre@spa.com" />
+      <input id="especialista-email" type="email" formControlName="profileEmail" class="input-field" placeholder="nombre@spa.com"  />
       @if (form.controls.profileEmail.invalid && form.controls.profileEmail.touched) {
         <p class="form-error">Ingresa un correo válido.</p>
       }

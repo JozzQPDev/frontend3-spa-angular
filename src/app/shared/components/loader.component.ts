@@ -1,14 +1,14 @@
 import { Component, input, output } from '@angular/core';
-import { CircleAlert, LoaderCircle, LucideAngularModule } from '@lucide/angular';
+import { LucideCircleAlert, LucideLoaderCircle, LucideDynamicIcon } from '@lucide/angular';
 
 @Component({
   selector: 'app-loader',
-  imports: [LucideAngularModule],
+  imports: [LucideDynamicIcon],
   template: `
     <div class="surface-card w-full max-w-sm px-8 py-10 text-center">
       @if (error()) {
         <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
-          <lucide-icon [img]="AlertIcon" [size]="26"></lucide-icon>
+          <svg [lucideIcon]="AlertIcon" [size]="26"></svg>
         </div>
         <h2 class="text-lg font-semibold">No pudimos conectar</h2>
         <p class="mt-2 text-sm leading-6 text-muted">
@@ -20,7 +20,7 @@ import { CircleAlert, LoaderCircle, LucideAngularModule } from '@lucide/angular'
         </div>
       } @else {
         <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-sage text-forest">
-          <lucide-icon [img]="LoaderIcon" [size]="26" class="animate-spin-slow"></lucide-icon>
+          <svg [lucideIcon]="LoaderIcon" [size]="26" class="animate-spin-slow"></svg>
         </div>
         <h2 class="text-lg font-semibold">{{ message() }}</h2>
         <p class="mt-2 text-sm leading-6 text-muted">Estamos preparando tu espacio de atención.</p>
@@ -43,6 +43,6 @@ export class LoaderComponent {
   readonly retry = output<void>();
   readonly continueAnyway = output<void>();
 
-  readonly LoaderIcon = LoaderCircle;
-  readonly AlertIcon = CircleAlert;
+  readonly LoaderIcon = LucideLoaderCircle;
+  readonly AlertIcon = LucideCircleAlert;
 }
