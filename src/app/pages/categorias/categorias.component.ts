@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
 import { Categoria } from '../../core/models/categoria.model';
 import { CategoriasService } from '../../core/services/categorias.service';
 import { ToastService } from '../../core/services/toast.service';

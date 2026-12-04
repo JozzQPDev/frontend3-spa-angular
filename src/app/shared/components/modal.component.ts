@@ -1,5 +1,5 @@
 import { Component, HostListener, input, output } from '@angular/core';
-import { LoaderCircle, LucideAngularModule, X } from 'lucide-angular';
+import { LoaderCircle, LucideAngularModule, X } from '@lucide/angular';
 
 @Component({
   selector: 'app-modal',

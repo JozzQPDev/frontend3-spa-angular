@@ -16,7 +16,7 @@ import {
   UserRound,
   Users,
   Wallet
-} from 'lucide-angular';
+} from '@lucide/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { CategoriasService } from '../../core/services/categorias.service';
 import { CitasService } from '../../core/services/citas.service';

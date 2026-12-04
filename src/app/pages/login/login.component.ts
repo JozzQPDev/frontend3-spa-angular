@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { ArrowRight, Leaf, LoaderCircle, Lock, LucideAngularModule, Mail, Scissors, ShieldCheck, Sparkles } from 'lucide-angular';
+import { ArrowRight, Leaf, LoaderCircle, Lock, LucideAngularModule, Mail, Scissors, ShieldCheck, Sparkles } from '@lucide/angular';
 import { AuthService } from '../../core/services/auth.service';
 import { ToastService } from '../../core/services/toast.service';
 

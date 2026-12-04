@@ -13,7 +13,7 @@ import {
   UserRound,
   Users,
   X
-} from 'lucide-angular';
+} from '@lucide/angular';
 import { AuthService } from '../core/services/auth.service';
 
 interface NavItem {

@@ -6,7 +6,7 @@ import {
   LucideAngularModule,
   X,
   LucideIconData
-} from 'lucide-angular';
+} from '@lucide/angular';
 import { ToastService, ToastType } from '../../core/services/toast.service';
 
 @Component({

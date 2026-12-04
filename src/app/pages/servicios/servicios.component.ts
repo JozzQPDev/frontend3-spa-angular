@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
-import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
 import { Categoria } from '../../core/models/categoria.model';
 import { Servicio, ServicioPayload } from '../../core/models/servicio.model';
 import { CategoriasService } from '../../core/services/categorias.service';

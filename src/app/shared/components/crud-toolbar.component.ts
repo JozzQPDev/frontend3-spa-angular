@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { LucideAngularModule, Plus, Search } from 'lucide-angular';
+import { LucideAngularModule, Plus, Search } from '@lucide/angular';
 
 @Component({
   selector: 'app-crud-toolbar',

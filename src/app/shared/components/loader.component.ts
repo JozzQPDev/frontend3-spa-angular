@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { CircleAlert, LoaderCircle, LucideAngularModule } from 'lucide-angular';
+import { CircleAlert, LoaderCircle, LucideAngularModule } from '@lucide/angular';
 
 @Component({
   selector: 'app-loader',

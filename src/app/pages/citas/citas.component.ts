@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
 import { Cliente } from '../../core/models/cliente.model';
 import { Cita, CitaPayload } from '../../core/models/cita.model';
 import { Especialista } from '../../core/models/especialista.model';

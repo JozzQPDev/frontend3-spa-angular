@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { LucideAngularModule, Pencil, Trash2 } from 'lucide-angular';
+import { LucideAngularModule, Pencil, Trash2 } from '@lucide/angular';
 import { Especialista, EspecialistaPayload } from '../../core/models/especialista.model';
 import { EspecialistasService } from '../../core/services/especialistas.service';
 import { ToastService } from '../../core/services/toast.service';
